@@ -5,7 +5,7 @@
     "0088:7300010000001": {
       "plant": "BRI",
       "currency": "EUR",
-      "budgetMinor": 155000
+      "budgetMinor": 250000
     },
     "0088:7300010000002": {
       "plant": "GHE",
@@ -43,7 +43,7 @@
   "credit": {
     "supplier": "0088:7390000013118",
     "currency": "EUR",
-    "account": "GHE",
+    "account": "BRI",
     "reference": "ADV-17",
     "minor": 3500
   }

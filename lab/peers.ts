@@ -16,9 +16,10 @@ function finish(req: IncomingMessage, res: ServerResponse, status: number, value
 export function supplier() {
   const files = new Map<string, { id: string; kind: string; sha256: string; replies: string[] }>();
   return createServer(async (req, res) => {
-    const path = /^\/(dispatch|lab\/replies)\/([A-Za-z0-9-]+)$/.exec(req.url ?? '');
-    if (!path) return respond(res, 404, null);
-    const [, area, ref] = path;
+    const match = /^\/(dispatch|lab\/replies)\/([A-Za-z0-9-]+)$/.exec(req.url ?? '');
+    if (!match) return respond(res, 404, null);
+    const area = match[1]!;
+    const ref = match[2]!;
     const prior = files.get(ref);
     if (req.method === 'GET' && area === 'dispatch') return respond(res, prior ? 200 : 404, prior);
     if (req.method !== 'POST') return respond(res, 405, null);
@@ -57,7 +58,7 @@ export function bank() {
   return createServer(async (req, res) => {
     const fxPath = /^\/v2\/fx-holds\/([A-Za-z0-9-]+)$/.exec(req.url ?? '');
     if (fxPath) {
-      const ref = fxPath[1];
+      const ref = fxPath[1]!;
       const existing = locks.get(ref);
       if (req.method === 'GET') return respond(res, existing ? 200 : 404, existing);
       if (req.method !== 'POST') return respond(res, 405, null);
@@ -66,7 +67,15 @@ export function bank() {
         if (existing) return finish(req, res, JSON.stringify(existing) === JSON.stringify(value) ? 200 : 409, existing);
         const term = rateTerms.find(row => row[0] === value.quote);
         if (!term) return respond(res, 422, null);
-        const [, plant, supplier, , , beneficiary, debit, from, until, cap, num, den] = term;
+        const plant = term[1]!;
+        const supplier = term[2]!;
+        const beneficiary = term[5]!;
+        const debit = term[6]!;
+        const from = term[7]!;
+        const until = term[8]!;
+        const cap = term[9]!;
+        const num = term[10]!;
+        const den = term[11]!;
         const rateDebit = Math.round(value.invoiceMinor * Number(num) / Number(den));
         const reserved = [...locks.values()].filter(lock => lock.quote === value.quote).reduce((n, lock) => n + lock.invoiceMinor, 0);
         if (value.plant !== plant || value.supplier !== supplier || value.accounts?.beneficiary !== beneficiary ||
@@ -79,9 +88,10 @@ export function bank() {
         return respond(res, 400, null);
       }
     }
-    const path = /^\/(v2\/batches|v2\/payments|lab\/settlement)\/([A-Za-z0-9-]+)$/.exec(req.url ?? '');
-    if (!path) return respond(res, 404, null);
-    const [, area, ref] = path;
+    const pathMatch = /^\/(v2\/batches|v2\/payments|lab\/settlement)\/([A-Za-z0-9-]+)$/.exec(req.url ?? '');
+    if (!pathMatch) return respond(res, 404, null);
+    const area = pathMatch[1]!;
+    const ref = pathMatch[2]!;
     const payment = payments.get(ref);
     const batched = batches.get(ref);
     if (req.method === 'GET') {

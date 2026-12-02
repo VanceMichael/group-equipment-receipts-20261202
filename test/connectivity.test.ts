@@ -53,12 +53,12 @@ test('进口货款报价可锁定，原币余额独立受限', async t => {
 });
 
 test('组套资料引用合同物料及不同厂的实物序列号', () => {
-  const byName = (name: string) => JSON.parse(readFileSync(new URL('../examples/' + name, import.meta.url), 'utf8'));
+  const byName = (name: string): any => JSON.parse(readFileSync(new URL('../examples/' + name, import.meta.url), 'utf8'));
   const pack = byName('assembly.json');
   const framework = byName('framework.json');
-  assert(pack.lines[0].components.every(item => framework.items[item.model]));
-  const serials = new Set(pack.receipts.map(item => item.serial));
+  assert(pack.lines[0].components.every((item: { model: string }) => framework.items[item.model]));
+  const serials = new Set(pack.receipts.map((item: { serial: string }) => item.serial));
   assert.equal(serials.size, pack.receipts.length);
-  assert(pack.inspection.every(item => item.checkedComponents.every(serial => serials.has(serial))));
-  assert.equal(new Set(pack.receipts.map(item => item.plant)).size, 2);
+  assert(pack.inspection.every((item: { checkedComponents: string[] }) => item.checkedComponents.every((serial: string) => serials.has(serial))));
+  assert.equal(new Set(pack.receipts.map((item: { plant: string }) => item.plant)).size, 2);
 });
