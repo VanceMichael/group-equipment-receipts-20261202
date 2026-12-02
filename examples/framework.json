@@ -1,0 +1,8 @@
+{
+  "contract": "FW-113",
+  "issueDate": "2026-11-15",
+  "buyers": {"0088:7300010000001":{"plant":"BRI","currency":"EUR","budgetMinor":155000}, "0088:7300010000002":{"plant":"GHE","currency":"EUR","budgetMinor":195000}},
+  "supplier": "0088:7390000013118",
+  "items": {"F-5":{"unit":"PCE","unitsPerCarton":8,"price":"33.75","revisedPrice":"36.125","vat":"S","rate":21}},
+  "credit":{"supplier":"0088:7390000013118","currency":"EUR","account":"GHE","reference":"ADV-17","minor":3500}
+}

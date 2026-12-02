@@ -1,0 +1,5 @@
+{
+  "lines":[{"bundle":"SET-84","purchase":"PO-904","components":[{"model":"ARM-12","count":1},{"model":"BAS-8","count":2}],"releasePercent":85,"acceptanceRetentionPercent":15,"installationSite":"GHE"}],
+  "receipts":[{"receipt":"GX-72","part":"ARM-12","serial":"AR-774","plant":"BRI","scope":"sealed-consignment"},{"receipt":"GX-73","part":"BAS-8","serial":"BS-095","plant":"GHE","scope":"line-use"},{"receipt":"GX-89","part":"BAS-8","serial":"BS-109","plant":"BRI","scope":"open-inspection"}],
+  "inspection":[{"record":"I-203","bundle":"SET-84","plant":"GHE","checkedComponents":["BS-095"],"result":"PARTIAL"}]
+}

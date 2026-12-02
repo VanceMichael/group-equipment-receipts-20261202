@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<OrderResponse xmlns="urn:oasis:names:specification:ubl:schema:xsd:OrderResponse-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:fdc:peppol.eu:poacc:trns:order_response_advanced:3</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:poacc:bis:advanced_ordering:3</cbc:ProfileID>
+  <cbc:ID>SUP-R0</cbc:ID>
+  <cbc:IssueDate>2026-11-22</cbc:IssueDate>
+  <cbc:OrderResponseCode>CA</cbc:OrderResponseCode>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cac:OrderReference>
+    <cbc:ID>PO-904</cbc:ID>
+  </cac:OrderReference>
+  <cac:SellerSupplierParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">7390000013118</cbc:EndpointID>
+      <cac:PartyName>
+        <cbc:Name>Willow</cbc:Name>
+      </cac:PartyName>
+    </cac:Party>
+  </cac:SellerSupplierParty>
+  <cac:BuyerCustomerParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">7300010000001</cbc:EndpointID>
+      <cac:PartyName>
+        <cbc:Name>BRI</cbc:Name>
+      </cac:PartyName>
+    </cac:Party>
+  </cac:BuyerCustomerParty>
+  <cac:OrderLine>
+    <cac:LineItem>
+      <cbc:ID>01</cbc:ID>
+      <cbc:Quantity unitCode="PCE">47</cbc:Quantity>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="EUR">33.75</cbc:PriceAmount>
+        <cbc:BaseQuantity unitCode="PCE">1</cbc:BaseQuantity>
+      </cac:Price>
+      <cac:Item>
+        <cac:SellersItemIdentification>
+          <cbc:ID>F-5</cbc:ID>
+        </cac:SellersItemIdentification>
+      </cac:Item>
+    </cac:LineItem>
+  </cac:OrderLine>
+</OrderResponse>

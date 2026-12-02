@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<DespatchAdvice xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:fdc:peppol.eu:poacc:trns:despatch_advice:3</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:poacc:bis:despatch_advice:3</cbc:ProfileID>
+  <cbc:ID>DN-761</cbc:ID>
+  <cbc:IssueDate>2026-11-23</cbc:IssueDate>
+  <cac:OrderReference>
+    <cbc:ID>PO-904</cbc:ID>
+  </cac:OrderReference>
+  <cac:DespatchSupplierParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">7390000013118</cbc:EndpointID>
+      <cac:PartyName>
+        <cbc:Name>Willow</cbc:Name>
+      </cac:PartyName>
+    </cac:Party>
+  </cac:DespatchSupplierParty>
+  <cac:DeliveryCustomerParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">7300010000001</cbc:EndpointID>
+      <cac:PartyName>
+        <cbc:Name>BRI</cbc:Name>
+      </cac:PartyName>
+    </cac:Party>
+  </cac:DeliveryCustomerParty>
+  <cac:Shipment>
+    <cbc:ID>PN-81</cbc:ID>
+  </cac:Shipment>
+  <cac:DespatchLine>
+    <cbc:ID>01</cbc:ID>
+    <cbc:DeliveredQuantity unitCode="PCE">24</cbc:DeliveredQuantity>
+    <cac:OrderLineReference>
+      <cbc:LineID>01</cbc:LineID>
+      <cac:OrderReference>
+        <cbc:ID>PO-904</cbc:ID>
+      </cac:OrderReference>
+    </cac:OrderLineReference>
+    <cac:Item>
+      <cac:SellersItemIdentification>
+        <cbc:ID>F-5</cbc:ID>
+      </cac:SellersItemIdentification>
+    </cac:Item>
+  </cac:DespatchLine>
+</DespatchAdvice>

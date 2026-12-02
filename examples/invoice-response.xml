@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ApplicationResponse xmlns="urn:oasis:names:specification:ubl:schema:xsd:ApplicationResponse-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:fdc:peppol.eu:poacc:trns:invoice_response:3</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:poacc:bis:invoice_response:3</cbc:ProfileID>
+  <cbc:ID>IRES-57</cbc:ID>
+  <cbc:IssueDate>2026-11-24</cbc:IssueDate>
+  <cac:SenderParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">7300010000001</cbc:EndpointID>
+      <cac:PartyName>
+        <cbc:Name>BRI</cbc:Name>
+      </cac:PartyName>
+    </cac:Party>
+  </cac:SenderParty>
+  <cac:ReceiverParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">7390000013118</cbc:EndpointID>
+      <cac:PartyName>
+        <cbc:Name>Willow</cbc:Name>
+      </cac:PartyName>
+    </cac:Party>
+  </cac:ReceiverParty>
+  <cac:DocumentResponse>
+    <cac:Response>
+      <cbc:ResponseCode>UQ</cbc:ResponseCode>
+    </cac:Response>
+    <cac:DocumentReference>
+      <cbc:ID>INV-57</cbc:ID>
+    </cac:DocumentReference>
+  </cac:DocumentResponse>
+</ApplicationResponse>
